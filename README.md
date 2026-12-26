@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Raamed Publications Demo (Next.js)
 
-## Getting Started
+Responsive demo **Publications** page for **Raamed (by Raaonline)** built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4.
 
-First, run the development server:
+## Features
+
+- **Header & Navigation**: Raamed logo, responsive navigation (`Home`, `About`, `Services`, `Publications`, `Contact`) with `Publications` highlighted as active, search/auth buttons, and mobile/tablet slide-over drawer.
+- **Publications Hero Section**: `"Our Publications"` banner with Raamed blue/navy theme, summary statistics, and editorial medical research illustration.
+- **Publications Listing**:
+  - Featured publication spotlight
+  - Live search across title, authors, journal, specialty, abstract, and tags
+  - Category filter tabs with counts (`All`, `Research Papers`, `Clinical Reviews`, `Case Studies`, `Academic Journals`, `Conference Notes`)
+  - Sorting (`Newest First`, `Oldest First`, `Title (A–Z)`)
+  - Responsive card-based grid with publication metadata and **Read More / View Publication** buttons
+- **Publication Detail Modal**: Full abstract, metadata, key clinical takeaways, tags, and suggested AMA citation.
+- **Footer**: Raamed branding, quick navigation links, placeholder contact details, store badges, and NEFT payment details modal.
+
+> Both `/` and `/publications` render the Publications page using placeholder data from [`lib/publications-data.ts`](lib/publications-data.ts). Other navigation links (`/home`, `/about`, `/services`, `/contact`, `/packages`, `/search`, `/login`, `/signup`, etc.) resolve to `404` as this demo contains only the Publications page.
+
+## Getting Started Locally
+
+### Prerequisites
+
+- Node.js 20+ (recommended)
+- npm
+
+### Installation & Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) (or [http://localhost:3000/publications](http://localhost:3000/publications)) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local Next.js development server |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint checks |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+app/
+  page.tsx                 # Raamed Publications page (root route)
+  publications/page.tsx    # Re-exports the Publications page at /publications
+  globals.css              # Tailwind v4 theme & Raamed brand tokens
+  layout.tsx               # Root layout with Inter font & metadata
+components/
+  Navbar.tsx               # Responsive header with active Publications link
+  Footer.tsx               # Branded footer with links, contact details & NEFT modal
+  NeftPaymentModal.tsx     # NEFT bank details modal
+  PublicationsHero.tsx     # Hero banner, stats & illustration
+  PublicationsClient.tsx   # Search, category filters, sort, spotlight & grid
+  PublicationCard.tsx      # Publication card component
+  PublicationModal.tsx     # Detail preview modal & suggested citation
+  Icons.tsx                # Inline SVG icons
+lib/
+  publications-data.ts     # Placeholder publications dataset & helpers
+public/assets/             # Raamed logo, store badges & publications hero image
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Branding Tokens
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Primary Blue: `#007db3`
+- Sky Blue: `#1393d2`
+- Brand Brown: `#a64947`
+- Secondary Ice Blue: `#f2fcfe`
+- Dark Navy: `#002b3e`
+- Footer Background: `#01121a`
+- Font: `Inter` (via `next/font/google`)

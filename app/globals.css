@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
 :root {
+  --app-primary-blue: #007db3;
+  --app-secondary-blue: #f2fcfe;
+  --app-dark-blue: #002b3e;
+  --app-footer-bg: #01121a;
+  --app-gold: #fda434;
+  --raa-logo-text-blue: #1393d2;
+  --raa-logo-text-brown: #a64947;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #18191f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary-blue: var(--app-primary-blue);
+  --color-secondary-blue: var(--app-secondary-blue);
+  --color-dark-blue: var(--app-dark-blue);
+  --color-footer-bg: var(--app-footer-bg);
+  --color-brand-blue: var(--raa-logo-text-blue);
+  --color-brand-brown: var(--raa-logo-text-brown);
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.93rem;
 }
